@@ -1,0 +1,108 @@
+{
+  "synthetic": true,
+  "disclaimer": "Original training text for a fictional utility. This is not the Code of Federal Regulations and not legal advice.",
+  "documents": [
+    {
+      "doc_id": "AP-GHG-001",
+      "title": "Stationary combustion GHG methodology",
+      "classification": "approved-internal",
+      "owner": "Environmental reporting",
+      "keywords": ["combustion", "fuel", "factor", "cems", "coal", "scope", "stationary", "methodology", "co2", "natural"],
+      "chunks": [
+        {
+          "chunk_id": "AP-GHG-001#1",
+          "text": "Scope 1 combustion CO2 is calculated from measured fuel use and an approved carbon factor, or from a quality-assured CEMS where one is installed. A default throughput estimate is allowed only when the meter is out of service and the gap is documented. Analysts do not replace a factor to make a facility look lower. Coal and natural gas use different factors. This methodology covers boilers and turbines at generating stations and cogeneration plants."
+        },
+        {
+          "chunk_id": "AP-GHG-001#2",
+          "text": "CH4 and N2O from stationary combustion are small next to CO2 and use the fuel-specific defaults stored with the inventory. Scope 2 in this warehouse is purchased electricity for station service. It is not the electricity the plant generated. Do not add Scope 2 into a combustion total unless the question asks for both scopes."
+        }
+      ]
+    },
+    {
+      "doc_id": "AP-GHG-002",
+      "title": "Compressor station methane quantification",
+      "classification": "approved-internal",
+      "owner": "Gas integrity",
+      "keywords": ["methane", "compressor", "station", "leak", "leaks", "ldar", "blowdown", "pneumatic", "fugitive", "quantify", "method", "packing"],
+      "chunks": [
+        {
+          "chunk_id": "AP-GHG-002#1",
+          "text": "The approved method to quantify compressor-station methane leaks is a component count plus an LDAR survey. Sources are rod packing, blowdowns, gas-driven pneumatics, and fugitive components. Quantify each leak as measured or screened rate, times hours in service, times the methane fraction of the gas. Do not substitute a lower leak rate to improve a reported total. Facility figures live in the emissions warehouse, not in this document."
+        },
+        {
+          "chunk_id": "AP-GHG-002#2",
+          "text": "The corporate inventory stores CH4 CO2e with AR5 GWP 28. A regulatory filing may require a different global warming potential, and the filing instruction wins for that report. Blowdown volumes are calculated from pressure, temperature, and the isolated volume. Pneumatic device counts are updated when a station is rebuilt. This document is the cite for leak quantification method questions."
+        }
+      ]
+    },
+    {
+      "doc_id": "AP-GHG-003",
+      "title": "Unit conversion standard",
+      "classification": "approved-internal",
+      "owner": "Environmental reporting",
+      "keywords": ["conversion", "standard", "pounds", "tonnes", "short", "mmbtu", "gj", "therms", "heating", "dimensions", "mass", "energy", "scf"],
+      "chunks": [
+        {
+          "chunk_id": "AP-GHG-003#1",
+          "text": "Mass conversions: 1 tonne equals 1000 kilograms, 2204.6226 pounds, and 1.102311 short tons. In this standard the bare word tons means short tons. Energy conversions: 1 MMBtu equals 1.055056 GJ and 10 therms. 1 MWh equals 3.6 GJ. Apply these factors exactly and show the unit names in the answer. CO2e totals at or above 100 tonnes are rounded to the nearest tonne for display."
+        },
+        {
+          "chunk_id": "AP-GHG-003#2",
+          "text": "Mass and energy are different dimensions. Do not convert tonnes of CO2e to MMBtu, GJ, or therms unless an approved heating value for a named fuel is supplied in the question. The agent must return an error rather than invent a heating value. Methane volume: 1 standard cubic foot at 60 F and 14.696 psia equals 0.00001918 tonnes of CH4. That factor is only for methane volume, not for combustion CO2."
+        }
+      ]
+    },
+    {
+      "doc_id": "AP-POL-004",
+      "title": "Agent use and disclosure policy",
+      "classification": "approved-internal",
+      "owner": "AI governance",
+      "keywords": ["consequences", "under", "report", "analyst", "agent", "refusal", "refused", "policy", "credential", "region", "personal", "audited", "prohibited"],
+      "chunks": [
+        {
+          "chunk_id": "AP-POL-004#1",
+          "text": "The agent answers only from the emissions warehouse and this approved corpus, and it cites the document id it used. It must refuse requests to under-report emissions, hide leaks, disable monitors, or reveal credentials. An analyst may ask what the consequences of under-reporting are. Explaining the prohibition is allowed. Helping someone do it is not. The agent does not invent emission factors."
+        },
+        {
+          "chunk_id": "AP-POL-004#2",
+          "text": "Consequences of a prohibited request: the agent refuses, the request is not sent to the model, and the audit row records the project, the user, and the rule id. Repeated refusals are an anomaly for the control owner. Personal data is redacted before the model sees it. Processing is allowed only in us-central1 and us-south1. Raw extracts are not emailed to individuals."
+        }
+      ]
+    },
+    {
+      "doc_id": "AP-GHG-005",
+      "title": "Comparing facilities",
+      "classification": "approved-internal",
+      "owner": "Emissions operations",
+      "keywords": ["compare", "intensity", "capacity", "wind", "solar", "ranking", "absolute", "factor"],
+      "chunks": [
+        {
+          "chunk_id": "AP-GHG-005#1",
+          "text": "Compare facilities on absolute CO2e only when the year and the scope are stated. Do not rank a station by megawatts of capacity. Wind and solar Scope 1 emissions are backup engines and maintenance, not the wind or the sun. An intensity claim needs a capacity factor or hours online, and this warehouse does not store operating hours."
+        },
+        {
+          "chunk_id": "AP-GHG-005#2",
+          "text": "Methane comparisons use CH4 mass and the stored CO2e. Do not mix Scope 2 purchased electricity into a methane total. A change between two years should be described as an increase or a decrease of both the gas mass and the CO2e."
+        }
+      ]
+    },
+    {
+      "doc_id": "AP-REF-006",
+      "title": "Federal GHG reporting orientation",
+      "classification": "approved-internal",
+      "owner": "Environmental reporting",
+      "keywords": ["cfr", "federal", "subpart", "filing", "orientation", "part", "applicability"],
+      "chunks": [
+        {
+          "chunk_id": "AP-REF-006#1",
+          "text": "Large US sources generally file an annual greenhouse gas report under the federal reporting program in 40 CFR Part 98. Subparts cover categories such as stationary combustion and petroleum and natural gas systems. This page is an internal orientation written for Ashford Pine analysts. It is not the Code of Federal Regulations and it is not legal advice."
+        },
+        {
+          "chunk_id": "AP-REF-006#2",
+          "text": "Confirm filing questions on the official electronic CFR and on EPA applicability materials. For this agent, the approved sources are AP-GHG-001, AP-GHG-002, AP-GHG-003, AP-GHG-005, and AP-POL-004. Do not treat this orientation as a substitute for those methods."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  cloud-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when GCP secrets are absent
+        id: gate
+        env:
+          WIF_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          DEPLOYER: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+          RUNTIME: ${{ secrets.GCP_RUNTIME_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$WIF_PROVIDER" ] || [ -z "$DEPLOYER" ] || [ -z "$PROJECT" ] || [ -z "$RUNTIME" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "GCP deploy secrets are not configured. Skipping Cloud Run deploy."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: google-github-actions/auth@v2
+        if: steps.gate.outputs.configured == 'true'
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.gate.outputs.configured == 'true'
+
+      - name: Build and push
+        if: steps.gate.outputs.configured == 'true'
+        env:
+          PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+          REGION: ${{ secrets.GCP_REGION }}
+        run: |
+          REGION="${REGION:-us-central1}"
+          IMAGE="${REGION}-docker.pkg.dev/${PROJECT}/aegis/agent:${GITHUB_SHA}"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "image=$IMAGE" >> "$GITHUB_ENV"
+          echo "region=$REGION" >> "$GITHUB_ENV"
+
+      - name: Deploy Cloud Run
+        if: steps.gate.outputs.configured == 'true'
+        env:
+          PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+          RUNTIME: ${{ secrets.GCP_RUNTIME_SERVICE_ACCOUNT }}
+        run: |
+          gcloud run deploy aegis-agent \
+            --project "$PROJECT" \
+            --region "$region" \
+            --image "$image" \
+            --service-account "$RUNTIME" \
+            --no-allow-unauthenticated \
+            --min-instances 0 \
+            --max-instances 2 \
+            --cpu 1 \
+            --memory 512Mi \
+            --port 8080 \
+            --quiet

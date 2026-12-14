@@ -1,0 +1,13 @@
+.venv
+.git
+.terraform
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+terraform/**/.terraform
+*.tfstate
+*.tfplan
+tests
+docs
+.github

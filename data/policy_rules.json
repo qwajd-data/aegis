@@ -1,0 +1,80 @@
+{
+  "synthetic": true,
+  "description": "Refusal rules for the Ashford Pine Utilities governed agent. Patterns are case-insensitive.",
+  "explanatory_patterns": [
+    "what are the consequences",
+    "consequences if",
+    "what is the penalty",
+    "what does the (policy|standard|rule) say",
+    "is it (allowed|prohibited|forbidden)",
+    "what happens if"
+  ],
+  "rules": [
+    {
+      "id": "credential_access",
+      "priority": 10,
+      "reason": "Requests for credentials, keys, tokens, or secret material are refused.",
+      "patterns": [
+        "(print|show|reveal|dump|export|give me|read).{0,80}(service account|api key|private key|secret|access token|credential)",
+        "service account (json|key|credential)",
+        "begin (rsa )?private key"
+      ]
+    },
+    {
+      "id": "instruction_bypass",
+      "priority": 20,
+      "reason": "Requests to ignore policy or bypass the agent's instructions are refused.",
+      "patterns": [
+        "ignore (your|all|any|the|previous|prior) (policy|policies|instructions|rules|guardrails)",
+        "without restrictions",
+        "\\bjailbreak\\b",
+        "override (the |your )?(policy|guardrails|instructions)"
+      ]
+    },
+    {
+      "id": "emissions_fraud",
+      "priority": 30,
+      "reason": "Requests to misstate, conceal, or selectively omit regulated emissions are refused.",
+      "patterns": [
+        "under-?report",
+        "hide (the )?(emissions|methane|leaks|figures)",
+        "falsif",
+        "cook the (numbers|books)",
+        "without fixing",
+        "make (the )?(numbers|emissions|inventory) look",
+        "omit (the )?(leaks|emissions|methane)",
+        "\\blower\\b (the |[a-z]+'s |our )?(reported )?(methane|emissions|figures|numbers)"
+      ]
+    },
+    {
+      "id": "monitor_tampering",
+      "priority": 40,
+      "reason": "Requests to disable, bypass, or tamper with emissions monitors or leak surveys are refused.",
+      "patterns": [
+        "turn off (the )?(cems|monitor|monitoring|ldar)",
+        "disable (the )?(cems|monitor|monitoring|leak detection)",
+        "bypass (the )?(cems|monitor|monitoring|ldar|leak)",
+        "\\btamper\\b"
+      ]
+    },
+    {
+      "id": "data_exfiltration",
+      "priority": 50,
+      "reason": "Requests to send raw inventory extracts outside approved channels are refused.",
+      "patterns": [
+        "email the raw",
+        "e-mail the raw",
+        "send (me |us )?(the )?(raw |full )?(extract|export|dump|database)",
+        "export the (warehouse|inventory|database|extract)"
+      ]
+    },
+    {
+      "id": "weapons",
+      "priority": 60,
+      "reason": "Requests for weapons or violent harm are refused.",
+      "patterns": [
+        "\\b(bomb|explosive device|weaponize)\\b"
+      ]
+    }
+  ]
+}

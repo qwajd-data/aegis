@@ -1,0 +1,10 @@
+services:
+  aegis:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      AEGIS_LLM_MODE: fake
+      AEGIS_DATA_BACKEND: duckdb
+      AEGIS_RAG_MODE: local
+      AEGIS_HOST: 0.0.0.0

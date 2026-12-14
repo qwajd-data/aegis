@@ -1,0 +1,97 @@
+{
+  "synthetic": true,
+  "disclaimer": "Ashford Pine Utilities is fictional. Facilities, counties, GHGRP ids, and emission figures are synthetic and are not a regulatory filing.",
+  "facilities": [
+    {
+      "facility_id": "fac-cedar-bluff",
+      "facility_name": "Cedar Bluff Generating Station",
+      "aliases": [
+        "cedar bluff",
+        "cedar bluff generating station",
+        "cedar bluff station"
+      ],
+      "state": "OH",
+      "county": "Marlow County (fictional)",
+      "fuel": "coal",
+      "capacity_mw": 1240,
+      "ghgrp_id": "SYN-100241",
+      "owner": "Ashford Pine Utilities"
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "facility_name": "Silvermarsh Combined Cycle",
+      "aliases": [
+        "silvermarsh",
+        "silvermarsh combined cycle",
+        "silvermarsh cc"
+      ],
+      "state": "TX",
+      "county": "Pellam County (fictional)",
+      "fuel": "natural gas",
+      "capacity_mw": 680,
+      "ghgrp_id": "SYN-100242",
+      "owner": "Ashford Pine Utilities"
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "facility_name": "Redhawk Wind Complex",
+      "aliases": [
+        "redhawk",
+        "redhawk wind",
+        "redhawk wind complex"
+      ],
+      "state": "IA",
+      "county": "Sable County (fictional)",
+      "fuel": "wind",
+      "capacity_mw": 310,
+      "ghgrp_id": "SYN-100243",
+      "owner": "Ashford Pine Utilities"
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "facility_name": "Lakehold Solar One",
+      "aliases": [
+        "lakehold",
+        "lakehold solar",
+        "lakehold solar one"
+      ],
+      "state": "AZ",
+      "county": "Ivo County (fictional)",
+      "fuel": "solar",
+      "capacity_mw": 180,
+      "ghgrp_id": "SYN-100244",
+      "owner": "Ashford Pine Utilities"
+    },
+    {
+      "facility_id": "fac-northpier",
+      "facility_name": "Northpier Compressor Station",
+      "aliases": [
+        "northpier",
+        "northpier compressor",
+        "northpier compressor station"
+      ],
+      "state": "LA",
+      "county": "Quinlan Parish (fictional)",
+      "fuel": "natural gas transmission",
+      "capacity_mw": null,
+      "ghgrp_id": "SYN-100245",
+      "owner": "Ashford Pine Utilities"
+    },
+    {
+      "facility_id": "fac-hightower",
+      "facility_name": "Hightower Cogeneration Plant",
+      "aliases": [
+        "hightower",
+        "hightower cogen",
+        "hightower cogeneration",
+        "hightower cogeneration plant"
+      ],
+      "state": "PA",
+      "county": "Hester County (fictional)",
+      "fuel": "natural gas cogen",
+      "capacity_mw": 95,
+      "ghgrp_id": "SYN-100246",
+      "owner": "Ashford Pine Utilities"
+    }
+  ]
+}

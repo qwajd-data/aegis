@@ -1,0 +1,17 @@
+title = "Aegis gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic identifiers and CI dummy tokens"
+paths = [
+  '''tests/fixtures/scenarios.json''',
+  '''data/pii_patterns.json''',
+  '''site/data/pii_patterns.json''',
+]
+regexes = [
+  '''dummy-ci-token''',
+  '''123-45-6789''',
+  '''219-09-9999''',
+]

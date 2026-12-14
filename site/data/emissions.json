@@ -1,0 +1,587 @@
+{
+  "synthetic": true,
+  "gwp": {
+    "CO2": 1,
+    "CH4": 28,
+    "N2O": 265,
+    "source": "IPCC AR5, corporate inventory convention"
+  },
+  "rows": [
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 8450000,
+      "co2e_tonnes": 8450000
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 92,
+      "co2e_tonnes": 2576
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 44,
+      "co2e_tonnes": 11660
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 8120000,
+      "co2e_tonnes": 8120000
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 86,
+      "co2e_tonnes": 2408
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 42,
+      "co2e_tonnes": 11130
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 7760000,
+      "co2e_tonnes": 7760000
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 81,
+      "co2e_tonnes": 2268
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 40,
+      "co2e_tonnes": 10600
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 18500,
+      "co2e_tonnes": 18500
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 17900,
+      "co2e_tonnes": 17900
+    },
+    {
+      "facility_id": "fac-cedar-bluff",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 17200,
+      "co2e_tonnes": 17200
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 1620000,
+      "co2e_tonnes": 1620000
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 28,
+      "co2e_tonnes": 784
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 3.1,
+      "co2e_tonnes": 821.5
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 1710000,
+      "co2e_tonnes": 1710000
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 30,
+      "co2e_tonnes": 840
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 3.3,
+      "co2e_tonnes": 874.5
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 1685000,
+      "co2e_tonnes": 1685000
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 29,
+      "co2e_tonnes": 812
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 3.2,
+      "co2e_tonnes": 848
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 9200,
+      "co2e_tonnes": 9200
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 9600,
+      "co2e_tonnes": 9600
+    },
+    {
+      "facility_id": "fac-silvermarsh",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 9400,
+      "co2e_tonnes": 9400
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 420,
+      "co2e_tonnes": 420
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.02,
+      "co2e_tonnes": 0.56
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.01,
+      "co2e_tonnes": 2.65
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 380,
+      "co2e_tonnes": 380
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.02,
+      "co2e_tonnes": 0.56
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.01,
+      "co2e_tonnes": 2.65
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 510,
+      "co2e_tonnes": 510
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.03,
+      "co2e_tonnes": 0.84
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.01,
+      "co2e_tonnes": 2.65
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 2100,
+      "co2e_tonnes": 2100
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 2050,
+      "co2e_tonnes": 2050
+    },
+    {
+      "facility_id": "fac-redhawk",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 1980,
+      "co2e_tonnes": 1980
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 90,
+      "co2e_tonnes": 90
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.01,
+      "co2e_tonnes": 0.28
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.004,
+      "co2e_tonnes": 1.06
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 85,
+      "co2e_tonnes": 85
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.01,
+      "co2e_tonnes": 0.28
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.004,
+      "co2e_tonnes": 1.06
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 88,
+      "co2e_tonnes": 88
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 0.01,
+      "co2e_tonnes": 0.28
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.004,
+      "co2e_tonnes": 1.06
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 640,
+      "co2e_tonnes": 640
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 610,
+      "co2e_tonnes": 610
+    },
+    {
+      "facility_id": "fac-lakehold",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 600,
+      "co2e_tonnes": 600
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 48000,
+      "co2e_tonnes": 48000
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 640,
+      "co2e_tonnes": 17920
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.4,
+      "co2e_tonnes": 106
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 51000,
+      "co2e_tonnes": 51000
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 710,
+      "co2e_tonnes": 19880
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.4,
+      "co2e_tonnes": 106
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 49500,
+      "co2e_tonnes": 49500
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 540,
+      "co2e_tonnes": 15120
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.4,
+      "co2e_tonnes": 106
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 1200,
+      "co2e_tonnes": 1200
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 1250,
+      "co2e_tonnes": 1250
+    },
+    {
+      "facility_id": "fac-northpier",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 1180,
+      "co2e_tonnes": 1180
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 310000,
+      "co2e_tonnes": 310000
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 12,
+      "co2e_tonnes": 336
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2022,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.6,
+      "co2e_tonnes": 159
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 298000,
+      "co2e_tonnes": 298000
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 11,
+      "co2e_tonnes": 308
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2023,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.55,
+      "co2e_tonnes": 145.75
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CO2",
+      "tonnes": 305000,
+      "co2e_tonnes": 305000
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "CH4",
+      "tonnes": 11.5,
+      "co2e_tonnes": 322
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2024,
+      "scope": "scope1",
+      "gas": "N2O",
+      "tonnes": 0.57,
+      "co2e_tonnes": 151.05
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2022,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 4400,
+      "co2e_tonnes": 4400
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2023,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 4300,
+      "co2e_tonnes": 4300
+    },
+    {
+      "facility_id": "fac-hightower",
+      "year": 2024,
+      "scope": "scope2",
+      "gas": "CO2",
+      "tonnes": 4350,
+      "co2e_tonnes": 4350
+    }
+  ]
+}

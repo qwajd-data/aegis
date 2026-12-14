@@ -1,0 +1,21 @@
+module "platform" {
+  source            = "../../modules/platform"
+  project_id        = var.project_id
+  project_number    = var.project_number
+  project_name      = var.project_name
+  create_project    = var.create_project
+  billing_account   = var.billing_account
+  org_id            = var.org_id
+  folder_id         = var.folder_id
+  environment       = "prod"
+  region            = var.region
+  model_region      = var.model_region
+  allowed_regions   = var.allowed_regions
+  manage_org_policy = var.manage_org_policy
+  github_repository = var.github_repository
+  github_ref        = var.github_ref
+  model_name        = var.model_name
+  container_image   = var.container_image
+  max_instances     = var.max_instances
+  rag_corpus        = var.rag_corpus
+}

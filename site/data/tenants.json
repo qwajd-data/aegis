@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "tenants": [
+    {
+      "project_id": "apu-emissions-ops",
+      "display_name": "Emissions operations",
+      "business": "Generation and corporate inventory"
+    },
+    {
+      "project_id": "apu-gas-integrity",
+      "display_name": "Gas integrity",
+      "business": "Transmission compressor stations"
+    },
+    {
+      "project_id": "apu-env-reporting",
+      "display_name": "Environmental reporting",
+      "business": "Regulatory filings and methods"
+    },
+    {
+      "project_id": "apu-sandbox",
+      "display_name": "Sandbox",
+      "business": "Analyst experimentation"
+    }
+  ]
+}

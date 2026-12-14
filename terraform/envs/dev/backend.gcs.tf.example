@@ -1,0 +1,8 @@
+# Replace the terraform block's comment in versions.tf with this backend
+# after bootstrap has created the bucket, then run:
+#   terraform init -migrate-state -backend-config="bucket=PROJECT_ID-aegis-tfstate"
+terraform {
+  backend "gcs" {
+    prefix = "aegis/dev"
+  }
+}
