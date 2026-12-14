@@ -78,7 +78,7 @@ Set:
 - `project_number` — the number from step 1
 - `create_project` — `false` (you already created it)
 - `manage_org_policy` — `false` until you have confirmed the org-policy permission and the location group names
-- `github_repository` — `qwajd-data/gcp-ai-agent-platform`
+- `github_repository` — `qwajd-data/aegis`
 - `github_ref` — `refs/heads/main`
 
 ```bash

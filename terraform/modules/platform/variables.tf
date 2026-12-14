@@ -65,7 +65,7 @@ variable "manage_org_policy" {
 variable "github_repository" {
   type        = string
   description = "GitHub repo allowed to deploy, owner/name."
-  default     = "qwajd-data/gcp-ai-agent-platform"
+  default     = "qwajd-data/aegis"
 }
 
 variable "github_ref" {

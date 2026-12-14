@@ -1,6 +1,6 @@
-# Aegis
+# Aegis: Governed AI Agent Platform
 
-**[Live demo — no login, simulated model](https://qwajd-data.github.io/gcp-ai-agent-platform/)**
+**[Live demo — no login, simulated model](https://qwajd-data.github.io/aegis/)**
 
 Aegis is a governed agent for emissions questions at a fictional multi-state utility, Ashford Pine Utilities. An analyst asks about a facility, a method, or a unit conversion. The service checks the region, redacts personal data, and refuses restricted requests before any model call. Allowed questions use tools: a facility inventory, an approved-document corpus, and a unit converter. Every model call and every tool call is an audit event with project, user, model, tokens, latency, tool, and decision.
 

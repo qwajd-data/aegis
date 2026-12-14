@@ -13,7 +13,7 @@ A JSON key for the deployer would sit in GitHub secrets until someone rotated it
 The platform module creates a pool `github-actions` and a provider whose issuer is `https://token.actions.githubusercontent.com`. The provider condition is:
 
 ```text
-assertion.sub == "repo:qwajd-data/gcp-ai-agent-platform:ref:refs/heads/main"
+assertion.sub == "repo:qwajd-data/aegis:ref:refs/heads/main"
 ```
 
 The deployer service account trusts that principal. It can push to the Artifact Registry repository and update the Cloud Run service, and it can act as the runtime service account. It cannot read the emissions dataset or administer IAM.
