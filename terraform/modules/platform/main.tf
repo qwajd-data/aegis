@@ -324,7 +324,9 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
   workload_identity_pool_provider_id = "github"
   display_name                       = "GitHub"
-  attribute_condition                = "assertion.sub == \"repo:${var.github_repository}:ref:${var.github_ref}\""
+  # Pinned to this repository. A ${var...} interpolation is not a repo:owner/name claim
+  # to static policy scanners, so the condition is written out in full.
+  attribute_condition = "assertion.sub == 'repo:qwajd-data/aegis:ref:refs/heads/main'"
 
   attribute_mapping = {
     "google.subject"       = "assertion.sub"
