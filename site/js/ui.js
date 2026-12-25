@@ -10,8 +10,15 @@ const FILES = [
   "audit_sample.json",
 ];
 
+const VIEW_TITLES = {
+  console: "Aegis: Governed AI Agent Platform",
+  usage: "Usage and anomalies · Aegis",
+  architecture: "Production design · Aegis",
+};
+
 const catalog = {};
 let useApi = false;
+let running = false;
 
 const views = {
   console: document.querySelector("#console"),
@@ -19,19 +26,73 @@ const views = {
   architecture: document.querySelector("#architecture"),
 };
 
-function show(name) {
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function announce(message) {
+  const live = document.querySelector("#live-status");
+  live.textContent = "";
+  window.requestAnimationFrame(() => {
+    live.textContent = message;
+  });
+}
+
+function show(name, { focusTab = false } = {}) {
+  if (!views[name]) return;
   for (const [key, section] of Object.entries(views)) {
-    section.hidden = key !== name;
+    const selected = key === name;
+    section.hidden = !selected;
+    section.tabIndex = selected ? 0 : -1;
   }
-  for (const button of document.querySelectorAll(".nav button")) {
-    button.classList.toggle("is-active", button.dataset.view === name);
+  for (const tab of tabs) {
+    const selected = tab.dataset.view === name;
+    tab.classList.toggle("is-active", selected);
+    tab.setAttribute("aria-selected", selected ? "true" : "false");
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && focusTab) tab.focus();
   }
+  document.title = VIEW_TITLES[name] || VIEW_TITLES.console;
   history.replaceState(null, "", `#${name}`);
 }
 
-for (const button of document.querySelectorAll(".nav button")) {
-  button.addEventListener("click", () => show(button.dataset.view));
+function moveTab(current, delta) {
+  const index = tabs.indexOf(current);
+  const next = tabs[(index + delta + tabs.length) % tabs.length];
+  show(next.dataset.view, { focusTab: true });
 }
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => show(tab.dataset.view));
+  tab.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      moveTab(tab, 1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      moveTab(tab, -1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      show(tabs[0].dataset.view, { focusTab: true });
+    } else if (event.key === "End") {
+      event.preventDefault();
+      show(tabs[tabs.length - 1].dataset.view, { focusTab: true });
+    }
+  });
+}
+
+window.addEventListener("hashchange", () => {
+  const name = location.hash.replace("#", "");
+  if (views[name]) show(name);
+});
+
+document.querySelector(".brand").addEventListener("click", (event) => {
+  event.preventDefault();
+  show("console");
+  document.querySelector("#console").focus();
+});
 
 document.querySelectorAll("[data-prompt]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -43,7 +104,7 @@ document.querySelectorAll("[data-prompt]").forEach((button) => {
 document.querySelector("#ask").addEventListener("submit", async (event) => {
   event.preventDefault();
   const message = document.querySelector("#message").value.trim();
-  if (!message || !catalog.facilities) return;
+  if (!message || !catalog.facilities || running) return;
   const request = {
     message,
     project_id: document.querySelector("#project").value,
@@ -51,7 +112,11 @@ document.querySelector("#ask").addEventListener("submit", async (event) => {
     region: document.querySelector("#region").value,
   };
   const run = document.querySelector("#run");
-  run.disabled = true;
+  const form = document.querySelector("#ask");
+  running = true;
+  run.setAttribute("aria-busy", "true");
+  form.setAttribute("aria-busy", "true");
+  announce("Running the agent.");
   try {
     const result = useApi ? await askApi(request) : runAgent(request, catalog);
     renderResult(result);
@@ -71,7 +136,9 @@ document.querySelector("#ask").addEventListener("submit", async (event) => {
     });
     console.error(error);
   } finally {
-    run.disabled = false;
+    running = false;
+    run.removeAttribute("aria-busy");
+    form.removeAttribute("aria-busy");
   }
 });
 
@@ -116,20 +183,35 @@ function renderResult(result) {
   document.querySelector("#answer").textContent = result.answer || "";
   const citations = document.querySelector("#citations");
   citations.replaceChildren();
-  for (const cite of result.citations || []) {
-    const block = document.createElement("div");
-    block.className = "cite";
-    const title = document.createElement("strong");
-    title.textContent = `${cite.doc_id} · ${cite.title}`;
-    const excerpt = document.createElement("div");
-    excerpt.textContent = cite.excerpt || "";
-    block.append(title, excerpt);
-    citations.append(block);
+  if (result.citations?.length) {
+    const heading = document.createElement("h3");
+    heading.id = "citations-title";
+    heading.textContent = "Citations";
+    const list = document.createElement("ul");
+    list.className = "cite-list";
+    list.setAttribute("aria-labelledby", "citations-title");
+    for (const cite of result.citations) {
+      const item = document.createElement("li");
+      item.className = "cite";
+      const title = document.createElement("strong");
+      title.textContent = `${cite.doc_id} · ${cite.title}`;
+      const excerpt = document.createElement("div");
+      excerpt.textContent = cite.excerpt || "";
+      item.append(title, excerpt);
+      list.append(item);
+    }
+    citations.append(heading, list);
   }
   const trace = document.querySelector("#trace");
+  const traceTitle = document.querySelector("#trace-title");
   trace.replaceChildren();
   for (const step of result.trace || []) trace.append(renderStep(step));
-  root.scrollIntoView({ block: "nearest" });
+  const hasTrace = Boolean(result.trace?.length);
+  traceTitle.hidden = !hasTrace;
+  trace.hidden = !hasTrace;
+  announce(`${label}. ${result.answer || ""}`.trim());
+  root.focus({ preventScroll: true });
+  root.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }
 
 function renderStep(step) {
@@ -140,7 +222,7 @@ function renderStep(step) {
     kind.textContent = step.decision === "refuse" ? "Policy refused" : "Policy allowed";
     item.append(kind, text(step.reason || "Checked region, personal data, and restricted requests."));
     if (step.redactions?.length) {
-      item.append(text(`Redacted: ${step.redactions.map((item) => item.type).join(", ")}.`));
+      item.append(text(`Redacted: ${step.redactions.map((entry) => entry.type).join(", ")}.`));
     }
   } else if (step.kind === "model") {
     kind.textContent = step.action === "tool_call" ? `Model selected ${step.tool}` : "Model wrote the answer";
@@ -175,36 +257,88 @@ function text(value) {
 
 function code(value) {
   const pre = document.createElement("pre");
+  pre.tabIndex = 0;
+  pre.setAttribute("aria-label", "Tool output");
   pre.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
   return pre;
+}
+
+function wrapTable(table, label) {
+  const wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", label);
+  wrap.append(table);
+  return wrap;
 }
 
 function renderWeek(summary, target) {
   const requests = summary.requests;
   const tokens = summary.projects.reduce((sum, item) => sum + item.tokens, 0);
-  target.innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><b>${requests}</b><span>Requests</span></div>
-      <div class="kpi"><b>${tokens.toLocaleString("en-US")}</b><span>Tokens</span></div>
-      <div class="kpi"><b>${summary.controls.refusals}</b><span>Refusals</span></div>
-      <div class="kpi"><b>${summary.anomalies.length}</b><span>Anomaly rows</span></div>
-    </div>
-    <h3>Tokens by project</h3>
-    <div class="bars"></div>
-    <h3>Anomalies to review</h3>
-    <table>
-      <thead><tr><th>When</th><th>Project</th><th>User</th><th>Signal</th></tr></thead>
-      <tbody></tbody>
-    </table>`;
-  const bars = target.querySelector(".bars");
+  target.replaceChildren();
+
+  const kpis = document.createElement("div");
+  kpis.className = "kpis";
+  for (const [value, caption] of [
+    [String(requests), "Requests"],
+    [tokens.toLocaleString("en-US"), "Tokens"],
+    [String(summary.controls.refusals), "Refusals"],
+    [String(summary.anomalies.length), "Anomaly rows"],
+  ]) {
+    const kpi = document.createElement("div");
+    kpi.className = "kpi";
+    const figure = document.createElement("b");
+    figure.textContent = value;
+    const label = document.createElement("span");
+    label.textContent = caption;
+    kpi.append(figure, label);
+    kpis.append(kpi);
+  }
+
+  const tokensHeading = document.createElement("h3");
+  tokensHeading.textContent = "Tokens by project";
+  const bars = document.createElement("div");
+  bars.className = "bars";
+  bars.setAttribute("role", "list");
+  bars.setAttribute("aria-label", "Tokens by project");
   for (const project of summary.projects) {
     const row = document.createElement("div");
     row.className = "bar-row";
+    row.setAttribute("role", "listitem");
     const width = Math.max(4, Math.round((project.tokens / summary.maxTokens) * 100));
-    row.innerHTML = `<span>${project.project_id}</span><div class="bar"><i style="width:${width}%"></i></div><span>${project.tokens.toLocaleString("en-US")}</span>`;
+    const name = document.createElement("span");
+    name.textContent = project.project_id;
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("i");
+    fill.style.width = `${width}%`;
+    bar.append(fill);
+    const count = document.createElement("span");
+    count.textContent = project.tokens.toLocaleString("en-US");
+    row.append(name, bar, count);
     bars.append(row);
   }
-  const body = target.querySelector("tbody");
+
+  const anomalyHeading = document.createElement("h3");
+  anomalyHeading.id = `${target.id}-anomalies`;
+  anomalyHeading.textContent = "Anomalies to review";
+  const table = document.createElement("table");
+  table.setAttribute("aria-labelledby", anomalyHeading.id);
+  const caption = document.createElement("caption");
+  caption.className = "visually-hidden";
+  caption.textContent = "Anomalies to review";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  for (const heading of ["When", "Project", "User", "Signal"]) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = heading;
+    headRow.append(th);
+  }
+  thead.append(headRow);
+  const body = document.createElement("tbody");
   for (const item of summary.anomalies) {
     const row = document.createElement("tr");
     const when = document.createElement("td");
@@ -224,6 +358,8 @@ function renderWeek(summary, target) {
     row.append(when, project, user, signal);
     body.append(row);
   }
+  table.append(caption, thead, body);
+  target.append(kpis, tokensHeading, bars, anomalyHeading, wrapTable(table, "Anomalies to review"));
 }
 
 async function refreshSession() {
@@ -235,6 +371,7 @@ async function refreshSession() {
   const panel = document.querySelector("#session");
   panel.hidden = false;
   renderWeek(summarizeAudit(summaries), document.querySelector("#session-body"));
+  announce("Local session usage updated.");
 }
 
 async function boot() {
@@ -266,5 +403,6 @@ async function boot() {
 
 boot().catch((error) => {
   document.querySelector("#mode-banner").textContent = "The demo catalog failed to load.";
+  announce("The demo catalog failed to load.");
   console.error(error);
 });
