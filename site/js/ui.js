@@ -12,8 +12,19 @@ const FILES = [
 
 const VIEW_TITLES = {
   console: "Aegis: Governed AI Agent Platform",
-  usage: "Usage and anomalies · Aegis",
+  usage: "Usage · Aegis",
   architecture: "Production design · Aegis",
+};
+
+const FLAG_LABELS = {
+  region_denied: "Region denied",
+  high_token_use: "High token use",
+  tool_error: "Tool error",
+  unknown_project: "Unknown project",
+  off_hours: "Off hours",
+  model_error: "Model error",
+  repeated_refusal: "Repeated refusals",
+  pii_redacted: "Personal data redacted",
 };
 
 const catalog = {};
@@ -178,7 +189,7 @@ function renderResult(result) {
     result.model,
     `${result.prompt_tokens || 0}+${result.output_tokens || 0} tokens`,
   ];
-  if (result.flags?.length) bits.push(result.flags.join(", "));
+  if (result.flags?.length) bits.push(result.flags.map((flag) => FLAG_LABELS[flag] || flag).join(", "));
   document.querySelector("#meta").textContent = bits.filter(Boolean).join(" · ");
   document.querySelector("#answer").textContent = result.answer || "";
   const citations = document.querySelector("#citations");
@@ -237,7 +248,7 @@ function renderStep(step) {
       err.textContent = step.message || step.error_code || "Tool error";
       item.append(err);
     } else if (step.rows?.length) {
-      item.append(text(`${step.row_count} row(s) from ${step.backend}.`));
+      item.append(text(`${step.row_count} ${step.row_count === 1 ? "row" : "rows"} from ${step.backend}.`));
       item.append(code(step.rows));
       if (step.sql) item.append(code(step.sql));
     } else if (step.citations?.length) {
@@ -278,22 +289,19 @@ function renderWeek(summary, target) {
   const tokens = summary.projects.reduce((sum, item) => sum + item.tokens, 0);
   target.replaceChildren();
 
-  const kpis = document.createElement("div");
-  kpis.className = "kpis";
+  const summaryLine = document.createElement("ul");
+  summaryLine.className = "summary";
   for (const [value, caption] of [
-    [String(requests), "Requests"],
-    [tokens.toLocaleString("en-US"), "Tokens"],
-    [String(summary.controls.refusals), "Refusals"],
-    [String(summary.anomalies.length), "Anomaly rows"],
+    [String(requests), "requests"],
+    [tokens.toLocaleString("en-US"), "tokens"],
+    [String(summary.controls.refusals), "refusals"],
+    [String(summary.anomalies.length), "anomalies"],
   ]) {
-    const kpi = document.createElement("div");
-    kpi.className = "kpi";
-    const figure = document.createElement("b");
+    const item = document.createElement("li");
+    const figure = document.createElement("strong");
     figure.textContent = value;
-    const label = document.createElement("span");
-    label.textContent = caption;
-    kpi.append(figure, label);
-    kpis.append(kpi);
+    item.append(figure, document.createTextNode(caption));
+    summaryLine.append(item);
   }
 
   const tokensHeading = document.createElement("h3");
@@ -325,6 +333,7 @@ function renderWeek(summary, target) {
   anomalyHeading.id = `${target.id}-anomalies`;
   anomalyHeading.textContent = "Anomalies to review";
   const table = document.createElement("table");
+  table.className = "usage-table";
   table.setAttribute("aria-labelledby", anomalyHeading.id);
   const caption = document.createElement("caption");
   caption.className = "visually-hidden";
@@ -351,7 +360,7 @@ function renderWeek(summary, target) {
     for (const flag of item.flags || []) {
       const mark = document.createElement("span");
       mark.className = "flag";
-      mark.textContent = flag;
+      mark.textContent = FLAG_LABELS[flag] || flag;
       signal.append(mark);
     }
     if (item.detail) signal.append(document.createTextNode(` ${item.detail}`));
@@ -359,7 +368,7 @@ function renderWeek(summary, target) {
     body.append(row);
   }
   table.append(caption, thead, body);
-  target.append(kpis, tokensHeading, bars, anomalyHeading, wrapTable(table, "Anomalies to review"));
+  target.append(summaryLine, tokensHeading, bars, anomalyHeading, wrapTable(table, "Anomalies to review"));
 }
 
 async function refreshSession() {
@@ -390,7 +399,7 @@ async function boot() {
         const body = await health.json();
         document.querySelector("#mode-pill").textContent = body.simulated ? "Local agent · simulated model" : "Local agent · Vertex AI";
         document.querySelector("#mode-banner").textContent =
-          "This page is calling the local Aegis service. The model is still simulated unless AEGIS_LLM_MODE=vertex. Usage updates after each question.";
+          "Calling the local Aegis service.";
         await refreshSession();
       }
     } catch {
