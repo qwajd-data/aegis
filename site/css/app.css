@@ -351,13 +351,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
   .bar-row .bar { grid-column: 1 / -1; }
   .bar-row span:last-child { white-space: nowrap; }
-  .usage-table { table-layout: fixed; }
-  .usage-table th, .usage-table td { white-space: normal; overflow-wrap: break-word; font-size: 0.8rem; }
+  .usage-table, .usage-table tbody, .usage-table tr, .usage-table td {
+    display: block;
+    width: 100%;
+  }
+  .usage-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .usage-table tr { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .usage-table td { border: 0; padding: 0.1rem 0; white-space: normal; }
+  .usage-table td:first-child { color: var(--muted); font-size: 0.8rem; }
   .map th, .map td { overflow-wrap: break-word; }
-  .usage-table th:nth-child(1), .usage-table td:nth-child(1) { width: 28%; }
-  .usage-table th:nth-child(2), .usage-table td:nth-child(2) { width: 26%; }
-  .usage-table th:nth-child(3), .usage-table td:nth-child(3) { width: 24%; }
-  .usage-table th:nth-child(4), .usage-table td:nth-child(4) { width: 22%; }
 }
 @media (max-width: 480px) {
   .flow { grid-template-columns: 1fr; }
